@@ -1,0 +1,79 @@
+@startuml
+interface work4.task2.SortStrategy {
+~ void sort(int[],boolean)
+}
+
+class work4.task1.FilteredIterator {
+- String[] items
+- int index
+- Filter filter
++ boolean hasNext()
++ String next()
+- void moveToNextValid()
+}
+
+
+interface work4.task1.FilteredIterator$Filter {
+~ boolean match(String)
+}
+
+class work4.task2.BubbleSortStrategy {
++ void sort(int[],boolean)
+}
+
+class work4.task2.SelectionSortStrategy {
++ void sort(int[],boolean)
+}
+
+class work4.task2.QuickSortStrategy {
++ void sort(int[],boolean)
+- void quickSort(int[],int,int,boolean)
+- int partition(int[],int,int,boolean)
+}
+
+class work4.task1.StringIterator {
+- String[] items
+- int index
++ boolean hasNext()
++ String next()
+}
+
+
+class work4.task2.Main {
++ {static} void main(String[])
+}
+
+class work4.task1.Main {
++ {static} void main(String[])
+}
+
+class work4.task2.IntArray {
+- int[] data
+- SortStrategy strategy
++ void setStrategy(SortStrategy)
++ void sort(boolean)
++ void print()
+}
+
+
+interface work4.task1.Iterator {
+~ boolean hasNext()
+~ String next()
+}
+
+class work4.task1.StringCollection {
+- String[] items
++ Iterator createIterator()
++ Iterator createFilteredIterator(FilteredIterator.Filter)
+}
+
+
+
+
+work4.task1.Iterator <|.. work4.task1.FilteredIterator
+work4.task1.FilteredIterator +.. work4.task1.FilteredIterator$Filter
+work4.task2.SortStrategy <|.. work4.task2.BubbleSortStrategy
+work4.task2.SortStrategy <|.. work4.task2.SelectionSortStrategy
+work4.task2.SortStrategy <|.. work4.task2.QuickSortStrategy
+work4.task1.Iterator <|.. work4.task1.StringIterator
+@enduml
